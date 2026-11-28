@@ -21,7 +21,7 @@ export function compareMembers(a: BoardMember, b: BoardMember) {
   const highestDifference = (combinedScore(b, 'maxRating') ?? -1) - (combinedScore(a, 'maxRating') ?? -1)
   if (highestDifference) return highestDifference
 
-  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+  return a.name.localeCompare(b.name, 'zh-CN')
 }
 
 function averageTeamScore(team: Team, field: 'rating' | 'maxRating') {
@@ -38,5 +38,5 @@ export function compareTeams(a: Team, b: Team) {
   const highestDifference = (averageTeamScore(b, 'maxRating') ?? -1) - (averageTeamScore(a, 'maxRating') ?? -1)
   if (highestDifference) return highestDifference
 
-  return a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+  return a.name.localeCompare(b.name, 'zh-CN')
 }
