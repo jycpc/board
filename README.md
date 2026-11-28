@@ -23,7 +23,7 @@ type Data = Record<string /* 年级，如 "2025" */, Team[]>;
 
 ## 部署 Pages
 
-每天北京时间 04:00 或 `main` 分支收到 push 时更新并部署，也可在 Actions 页面手动运行 Update and deploy。GitHub Actions 从环境 Secret 读取队伍配置，获取 Codeforces 和 AtCoder rating，生成数据并部署网站。
+每天北京时间 04:00、16:00 或 `main` 分支收到 push 时更新并部署，也可在 Actions 页面手动运行 Update and deploy。GitHub Actions 从环境 Secret 读取队伍配置，获取 Codeforces 和 AtCoder rating，生成数据并部署网站。
 
 首次部署需将 `Settings → Pages → Build and deployment → Source` 设为 GitHub Actions。
 
