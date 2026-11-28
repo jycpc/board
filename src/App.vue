@@ -54,6 +54,72 @@ function selectGrade(grade: string) {
   document.getElementById(`grade-tab-${grade}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 }
 
+let swipeStart: { id: number; x: number; y: number } | null = null
+let swipeMoved = false
+
+function startSwipe(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0) return
+  swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY }
+  swipeMoved = false
+}
+
+function moveSwipe(event: PointerEvent) {
+  if (!swipeStart || swipeStart.id !== event.pointerId) return
+  if (!event.buttons) {
+    swipeStart = null
+    return
+  }
+  const x = Math.abs(event.clientX - swipeStart.x)
+  const y = Math.abs(event.clientY - swipeStart.y)
+  if (y > x && y > 10) {
+    swipeStart = null
+    return
+  }
+  if (x < 10 || x <= y) return
+  swipeMoved = true
+  const panel = event.currentTarget as HTMLElement
+  panel.setPointerCapture(event.pointerId)
+  event.preventDefault()
+}
+
+function endSwipe(event: PointerEvent) {
+  if (!swipeStart || swipeStart.id !== event.pointerId) return
+  const x = event.clientX - swipeStart.x
+  const y = event.clientY - swipeStart.y
+  swipeStart = null
+  if (event.type === 'pointercancel' || Math.abs(x) < 48 || Math.abs(x) <= Math.abs(y)) return
+  const grade = board.value?.grades[activeTabIndex.value + (x < 0 ? 1 : -1)]?.grade
+  if (grade) selectGrade(grade)
+}
+
+function handleSwipeClick(event: MouseEvent) {
+  if (!swipeMoved || event.detail === 0) return
+  swipeMoved = false
+  event.preventDefault()
+  event.stopPropagation()
+}
+
+let wheelDistance = 0
+let lastWheelTime = 0
+let wheelSwitched = false
+
+function handleWheel(event: WheelEvent) {
+  const delta = event.deltaX || (event.shiftKey ? event.deltaY : 0)
+  if (event.ctrlKey || !delta || (!event.shiftKey && Math.abs(delta) <= Math.abs(event.deltaY))) return
+  event.preventDefault()
+  if (event.timeStamp - lastWheelTime > 200) {
+    wheelDistance = 0
+    wheelSwitched = false
+  }
+  lastWheelTime = event.timeStamp
+  if (wheelSwitched) return
+  wheelDistance += delta * (event.deltaMode === 1 ? 16 : 1)
+  if (Math.abs(wheelDistance) < 48) return
+  wheelSwitched = true
+  const grade = board.value?.grades[activeTabIndex.value + Math.sign(wheelDistance)]?.grade
+  if (grade) selectGrade(grade)
+}
+
 function handleTabKey(event: KeyboardEvent, index: number) {
   const grades = board.value?.grades ?? []
   if (!grades.length) return
@@ -108,7 +174,17 @@ const updatedLabel = computed(() => {
         </div>
       </div>
 
-      <div class="grade-panels" :style="{ height: panelHeight == null ? undefined : `${panelHeight}px` }">
+      <div
+        class="grade-panels"
+        :style="{ height: panelHeight == null ? undefined : `${panelHeight}px` }"
+        @pointerdown="startSwipe"
+        @pointermove="moveSwipe"
+        @pointerup="endSwipe"
+        @pointercancel="endSwipe"
+        @click.capture="handleSwipeClick"
+        @dragstart.prevent
+        @wheel="handleWheel"
+      >
         <div ref="gradeTrack" class="grade-track" :style="{ '--active-tab': activeTabIndex }">
           <section
             v-for="(grade, gradeIndex) in grades"

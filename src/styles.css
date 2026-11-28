@@ -75,7 +75,7 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; line-height: 1.2; letter-spac
 .grade-tabs button { position: relative; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; transition: color .15s; }
 .grade-tabs button:hover { color: var(--text); }
 .grade-tabs button[aria-selected="true"] { color: var(--text); }
-.grade-panels { overflow: clip; transition: height .4s cubic-bezier(.2, .8, .2, 1); }
+.grade-panels { overflow: clip; touch-action: pan-y pinch-zoom; transition: height .4s cubic-bezier(.2, .8, .2, 1); }
 .grade-track { display: flex; align-items: flex-start; transform: translateX(calc(var(--active-tab) * -100%)); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
 .grade-panel { display: grid; flex: 0 0 100%; min-width: 0; gap: 16px; }
 .team-card { min-inline-size: 0; margin: 0; padding: 4px 14px 2px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in srgb, var(--surface) 60%, var(--base)); }
