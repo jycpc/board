@@ -72,8 +72,9 @@ h1 { margin: 0; font-size: 30px; font-weight: 650; line-height: 1.2; letter-spac
 .grade-tabs-viewport { overflow-x: auto; margin-bottom: 24px; border-radius: 10px; background: var(--mantle); scrollbar-width: thin; }
 .grade-tabs { position: relative; display: grid; grid-template-columns: repeat(var(--tab-count), minmax(72px, 1fr)); gap: 4px; width: max-content; min-width: 100%; padding: 4px; }
 .grade-tabs::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 4px) / var(--tab-count) - 4px); border-radius: 7px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 4%); transform: translateX(calc(var(--active-tab) * (100% + 4px))); transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-.grade-tabs button { position: relative; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; transition: color .15s; }
+.grade-tabs button { position: relative; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; transition: color .15s; -webkit-tap-highlight-color: transparent; }
 .grade-tabs button:hover { color: var(--text); }
+.grade-tabs button:focus:not(:focus-visible) { outline: none; }
 .grade-tabs button[aria-selected="true"] { color: var(--text); }
 .grade-panels { overflow: clip; touch-action: pan-y pinch-zoom; transition: height .4s cubic-bezier(.2, .8, .2, 1); }
 .grade-track { display: flex; align-items: flex-start; transform: translateX(calc(var(--active-tab) * -100%)); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
